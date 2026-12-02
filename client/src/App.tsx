@@ -6,6 +6,7 @@ import {
   FileText,
   LayoutDashboard,
   ListChecks,
+  Package,
   LogOut,
   Ellipsis,
   type LucideIcon,
@@ -25,6 +26,7 @@ import { ChatPage } from "./pages/Chat";
 import { Dashboard } from "./pages/Dashboard";
 import { DocumentEditor } from "./pages/DocumentEditor";
 import { DocumentsPage } from "./pages/Documents";
+import { EquipmentPage } from "./pages/EquipmentLibrary";
 import { ForcePassword } from "./pages/ForcePassword";
 import { ProductionDetail, ProductionsPage } from "./pages/Productions";
 import { ProfileModal } from "./pages/Profile";
@@ -88,6 +90,7 @@ function Shell() {
     { to: "/chat", icon: MessageSquare, label: "Chat", count: totalUnread },
     { to: "/calendar", icon: CalendarDays, label: "Calendar" },
     { to: "/productions", icon: Clapperboard, label: "Projects" },
+    { to: "/equipment", icon: Package, label: "Equipment", secondary: true },
     { to: "/tasks", icon: ListChecks, label: "Tasks" },
     { to: "/announcements", icon: Megaphone, label: "News", count: unreadAnnouncements, secondary: true },
     { to: "/documents", icon: FileText, label: "Docs", secondary: true },
@@ -174,6 +177,7 @@ function Shell() {
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/documents" element={<DocumentsPage />} />
           <Route path="/documents/:id" element={<DocumentEditor />} />
+          <Route path="/equipment" element={<EquipmentPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

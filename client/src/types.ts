@@ -108,6 +108,20 @@ export interface EquipmentItem {
   status: EquipmentStatus;
   source: string | null;
   notes: string | null;
+  /** The catalog entry it was added from, if any. */
+  catalogId: string | null;
+}
+
+/** One piece of gear in the team's equipment catalog. */
+export interface CatalogItem {
+  id: string;
+  name: string;
+  category: string;
+  quantity: number;
+  source: string | null;
+  notes: string | null;
+  /** How many projects have it. */
+  usedOn: number;
 }
 
 export interface ProductionParticipant {

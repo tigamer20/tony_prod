@@ -184,19 +184,37 @@ model Reaction {
 
 /// Gear for a production: what is needed, where it comes from, and how far along getting it ready is.
 model ProductionEquipment {
-  id           String          @id @default(cuid())
+  id           String                @id @default(cuid())
   productionId String
   name         String
-  category     String          @default("Other")
-  quantity     Int             @default(1)
-  status       EquipmentStatus @default(NEEDED)
+  category     String                @default("Other")
+  quantity     Int                   @default(1)
+  status       EquipmentStatus       @default(NEEDED)
   /// Where it comes from, for example "Own", or "Rental: Lens House".
   source       String?
   notes        String?
-  createdAt    DateTime        @default(now())
-  production   Production      @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  /// The catalog entry this was added from, if any. Deleting the catalog entry leaves the item on the project.
+  catalogId    String?
+  createdAt    DateTime              @default(now())
+  production   Production            @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  catalogItem  EquipmentCatalogItem? @relation(fields: [catalogId], references: [id], onDelete: SetNull)
 
   @@index([productionId])
+}
+
+/// The team's gear, entered once and then added to any project with one click.
+model EquipmentCatalogItem {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   @default("Other")
+  /// How many to add by default.
+  quantity  Int      @default(1)
+  /// Where it comes from, for example "Own" or "Rental: Lens House".
+  source    String?
+  notes     String?
+  createdAt DateTime @default(now())
+
+  usedOn ProductionEquipment[]
 }
 
 enum EquipmentStatus {

@@ -27,7 +27,11 @@ calendar, productions, tasks, announcements, and documents with import and expor
   in the video (in front of the camera), and so does the Home dashboard. Participants are separate from the crew
   (the team members working on the production) and can be people with an account or just a name (a guest, an
   actor, a client); those without an account can't sign in or be notified.
-- **Equipment** – a gear list on each project (cameras, lenses, lights, audio, grip, power & media, props), with quantity,
+- **Equipment catalog** – an Equipment page where the team's gear is entered once (category, usual quantity, where it
+  comes from, notes). On a project's Equipment tab, "Add from catalog" adds any item with one click, or everything at
+  once, so nobody retypes the same camera for every video. Managers and producers edit the catalog; removing an entry
+  never removes it from projects that already have it.
+- **Project equipment** – a gear list on each project (cameras, lenses, lights, audio, grip, power & media, props), with quantity,
   where it comes from, notes and a status (To get, Secured, Packed, Returned) and a packing progress bar. Managers edit the
   list; anyone on the crew can move an item along.
 - **Tasks** – drag-and-drop board (To do / In progress / In review / Done) with priorities, due dates and assignees.

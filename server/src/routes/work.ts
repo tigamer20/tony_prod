@@ -5,6 +5,7 @@ import { prisma } from "../db.js";
 import { badRequest, forbidden, notFound, param, parse, slugify } from "../lib/http.js";
 import { miniUserSelect } from "../lib/serialize.js";
 import { emitAll, emitToUsers } from "../realtime.js";
+import { EQUIPMENT_CATEGORIES } from "../lib/equipment.js";
 import { canonicalJobTitle } from "../lib/jobTitles.js";
 
 export const workRouter = Router();
@@ -191,8 +192,6 @@ workRouter.delete("/productions/:id/participants/:participantId", async (req, re
 
 // ─── Equipment ───────────────────────────────────────────────────────────
 
-const EQUIPMENT_CATEGORIES = ["Camera", "Lens", "Lighting", "Audio", "Grip", "Power & media", "Props & wardrobe", "Other"] as const;
-
 const equipmentShape = {
   name: z.string().trim().min(1, "Enter the name of the item.").max(120),
   category: z.enum(EQUIPMENT_CATEGORIES),
@@ -210,7 +209,7 @@ const equipmentCreateSchema = z.object({
 // Defaults must not apply to edits, or a partial update would reset the fields it doesn't mention.
 const equipmentPatchSchema = z.object(equipmentShape).partial();
 
-const equipmentSelect = { id: true, name: true, category: true, quantity: true, status: true, source: true, notes: true } as const;
+const equipmentSelect = { id: true, name: true, category: true, quantity: true, status: true, source: true, notes: true, catalogId: true } as const;
 
 workRouter.get("/productions/:id/equipment", async (req, res) => {
   const production = await prisma.production.findUnique({ where: { id: param(req, "id") }, select: { id: true } });
@@ -227,6 +226,24 @@ workRouter.post("/productions/:id/equipment", async (req, res) => {
   });
   emitAll("productions:changed", {});
   res.status(201).json(item);
+});
+
+// One click from the team's equipment catalog: copies the chosen entries onto the project as "To get".
+workRouter.post("/productions/:id/equipment/from-catalog", async (req, res) => {
+  const existing = await assertCanEditProduction(req.user!, param(req, "id"));
+  const { catalogIds } = parse(z.object({ catalogIds: z.array(z.string()).min(1).max(100) }), req.body);
+  const entries = await prisma.equipmentCatalogItem.findMany({ where: { id: { in: catalogIds } } });
+  const already = new Set(
+    (await prisma.productionEquipment.findMany({ where: { productionId: existing.id, catalogId: { in: catalogIds } }, select: { catalogId: true } })).map((e) => e.catalogId),
+  );
+  const fresh = entries.filter((e) => !already.has(e.id));
+  if (fresh.length) {
+    await prisma.productionEquipment.createMany({
+      data: fresh.map((e) => ({ productionId: existing.id, catalogId: e.id, name: e.name, category: e.category, quantity: e.quantity, source: e.source, notes: e.notes })),
+    });
+    emitAll("productions:changed", {});
+  }
+  res.status(201).json({ added: fresh.length, skipped: catalogIds.length - fresh.length });
 });
 
 workRouter.patch("/productions/:id/equipment/:itemId", async (req, res) => {

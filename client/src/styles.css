@@ -643,3 +643,28 @@ html, body { touch-action: manipulation; }
 }
 .content:not(.flush) > .tabs { margin-left: 0; margin-right: auto; }
 .page-header .page-actions .btn.danger { flex: none; }
+
+/* ── Equipment catalog ── */
+.quick-add { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.quick-add input { flex: 1 1 260px; width: auto; }
+.quick-add select { flex: 0 1 190px; width: auto; }
+.equip-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.search-box { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 12px; max-width: 420px; flex: 1; }
+.search-box svg { color: var(--text-3); flex: none; }
+.search-box input { border: 0 !important; box-shadow: none !important; background: transparent !important; padding-left: 0 !important; }
+.search-box:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px #2dd4bf26; }
+.equip-used { white-space: nowrap; }
+.equip-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.picker-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.picker-group { margin-bottom: 10px; }
+.picker-group h4 { margin: 8px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
+.added-tag { display: inline-flex; align-items: center; gap: 5px; color: var(--brand-hover); font-size: 13px; font-weight: 650; padding: 0 8px; }
+@media (max-width: 820px) {
+  .equip-used { display: none; }
+  .equip-actions { width: 100%; }
+  .equip-actions .btn { flex: 1; }
+  .picker-bar { flex-wrap: wrap; }
+  .search-box { max-width: none; }
+}
+
+.picker-row { flex-wrap: nowrap; }
